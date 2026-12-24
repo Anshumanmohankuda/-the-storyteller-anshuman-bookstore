@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17130f">
+  <title>Choose Your Access | The Storyteller Anshuman</title>
+  <style>
+    :root{--bg:#17130f;--panel:#211b16;--text:#f7f1e8;--muted:#c7b9a8;--gold:#d9ad69;--line:#514335}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Arial,sans-serif}
+    .wrap{width:min(760px,92%);margin:36px auto}.top a{color:var(--gold);text-decoration:none}
+    h1{font-family:Georgia,serif;font-size:clamp(2rem,7vw,3rem);line-height:1.12;margin:18px 0 8px}
+    .muted{color:var(--muted)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;margin-top:22px}
+    label{display:block;margin:16px 0 6px;font-weight:700}input{width:100%;padding:14px;border-radius:10px;border:1px solid var(--line);background:#100d0a;color:white;font-size:16px}
+    .choices{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+    .choice{border:1px solid var(--line);border-radius:14px;padding:16px;background:#17130f}
+    .choice input{width:auto;margin-right:8px;accent-color:var(--gold)}
+    .choice label{display:inline;margin:0}.price{display:block;color:var(--gold);font-size:1.35rem;font-weight:bold;margin-top:8px}
+    button{width:100%;margin-top:22px;border:0;border-radius:999px;background:var(--gold);color:#21170d;padding:15px;font-size:16px;font-weight:700;cursor:pointer}
+    footer{margin:28px 0;color:var(--muted);font-size:14px} @media(max-width:520px){.choices{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="top"><a href="index.html">← Back to bookstore</a></div>
+    <h1>Choose how you'd like to read</h1>
+    <p class="muted">Select your book access option and enter your details. After payment, your request will be sent to the author for verification.</p>
+    <section class="panel">
+      <form id="accessForm">
+        <label for="readerName">Your name</label>
+        <input id="readerName" name="readerName" autocomplete="name" required maxlength="80" placeholder="Enter your name">
+        <label for="readerEmail">Your Gmail address</label>
+        <input id="readerEmail" name="readerEmail" type="email" autocomplete="email" required placeholder="you@gmail.com">
+        <label>Choose access</label>
+        <div class="choices">
+          <div class="choice">
+            <label><input type="radio" name="access" value="buy" checked> Buy</label>
+            <span class="price">₹50</span>
+            <span class="muted">Permanent access</span>
+          </div>
+          <div class="choice">
+            <label><input type="radio" name="access" value="rent"> Rent</label>
+            <span class="price">₹25</span>
+            <span class="muted">15 days' access</span>
+          </div>
+        </div>
+        <button type="submit">Continue to payment</button>
+      </form>
+    </section>
+    <footer>Questions? Contact <a href="mailto:ansukrish20@gmail.com" style="color:var(--gold)">ansukrish20@gmail.com</a> or <a href="tel:+916371891095" style="color:var(--gold)">+91 6371891095</a>.</footer>
+  </main>
+  <script>
+    document.getElementById('accessForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name=document.getElementById('readerName').value.trim();
+      const email=document.getElementById('readerEmail').value.trim();
+      const access=document.querySelector('input[name="access"]:checked').value;
+      if(!name || !email){alert('Please enter your name and email.');return;}
+      const params=new URLSearchParams({name,email,access});
+      window.location.href='payment.html?'+params.toString();
+    });
+  </script>
+</body>
+</html>
